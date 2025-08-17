@@ -19,7 +19,7 @@ const {content}=req.body
 commentsByPostId[req.params.id]=[...comments,{id,content,status:'pending'}]
 console.log(commentsByPostId)
 
-await axios.post('http://localhost:4005/events',{
+await axios.post('http://event-bus-srv:4005/events',{
     type: 'CommentCreated',
     data:
     {
@@ -43,7 +43,7 @@ app.post('/events',async(req,res)=>{
             return comment.id===id
         })
         comment.status=status;
-        await axios.post('http://localhost:4005/events',{
+        await axios.post('http://event-bus-srv:4005/events',{
            type: 'CommentUpdated',
            data:{
             id,
