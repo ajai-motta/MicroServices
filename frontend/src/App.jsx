@@ -3,7 +3,7 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import PostsCreate from './components/PostsCreate'
-import PostsList from './components/postsList'
+import PostsList from './components/PostsList'
 
 function App() {
   const [shouldReload,setShouldReload]=useState(true)
